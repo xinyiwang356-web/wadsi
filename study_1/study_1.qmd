@@ -631,7 +631,7 @@ af_shapley_plot <- plot_shapley_beeswarm(
 
 Just as the population attributable fraction is the average of conditional attributable fractions among autism cases, the population Shapley values average the profile-specific Shapley contributions across those cases. If $$\mathrm{CAF}(x^*,X,Z)=\phi_0(x^*,X,Z)+\phi_1(x^*,X,Z)+\cdots+\phi_p(x^*,X,Z),$$ then $$\mathrm{PAF}(x^*)=\bar{\phi}_0(x^*)+\bar{\phi}_1(x^*)+\cdots+\bar{\phi}_p(x^*),$$ where $\bar{\phi}_j(x^*)$ is the average contribution of predictor $j$ across cases.
 
-The table below reports the posterior mean and 95% credible intervals for each predictor's population-level Shapley value, summarizing the overall importance of each factor in shaping the likelihood of autism across the population.
+The table below reports the posterior median and 95% credible intervals for each predictor's population-level Shapley value, summarizing the overall importance of each factor in shaping the likelihood of autism across the population.
 
 ```{r}
 af_shapley$population_feature_shapley |>
@@ -645,7 +645,8 @@ af_shapley$population_feature_shapley |>
     caption = "Posterior median and 95% credible interval for population-level Shapley values",
     col.names = c("Predictor", "Posterior Median", "95% CI Lower", "95% CI Upper", "Cases Used"),
     align = "lcccc",
-    booktabs = TRUE
+    booktabs = TRUE,
+    row.names = FALSE
   ) |>
   kableExtra::kable_styling(
     full_width = FALSE,

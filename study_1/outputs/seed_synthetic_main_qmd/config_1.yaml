@@ -1,0 +1,71 @@
+data_file: ../../../data/synthetic_seed_asd_data.csv
+predictors:
+- name: dr_agebir_mx
+  type: continuous
+- name: dr_agebir_fx
+  type: continuous
+- name: dr_gawks
+  type: continuous
+- name: gest_dm_bin
+  type: categorical
+- name: DR_PREGHTN
+  type: categorical
+- name: MMH_CGI_ANX
+  type: categorical
+- name: MMH_CGI_DEP
+  type: categorical
+- name: DR_pgsASD_CX
+  type: continuous
+- name: DR_INF_FV_PG_MX
+  type: categorical
+
+covariates:
+- name: dr_sex_cx
+  type: categorical
+- name: dr_prevlb_br_3c
+  type: categorical
+- name: dr_biredu_mx_5c
+  type: categorical
+- name: dr_race_mx_5c
+  type: categorical
+- name: dr_pg_incpovrat_up_4c
+  type: categorical
+- name: DR_gwaPC1_CX
+  type: continuous
+- name: DR_gwaPC2_CX
+  type: continuous
+- name: DR_gwaPC3_CX
+  type: continuous
+- name: DR_gwaPC4_CX
+  type: continuous
+- name: DR_gwaPC5_CX
+  type: continuous
+- name: DR_gwaPC6_CX
+  type: continuous
+- name: DR_gwaPC7_CX
+  type: continuous
+- name: DR_gwaPC8_CX
+  type: continuous
+- name: DR_gwaPC9_CX
+  type: continuous
+- name: DR_gwaPC10_CX
+  type: continuous
+outcome:
+  name: synthetic_asd_flag
+  type: categorical
+  reference: 0.0
+missingness_indicators: []
+population_priors:
+  pY1: 0.3913628
+  pY0: 0.6086372
+predictor_labels:
+  dr_agebir_mx: "Mother's age at child's birth (years)"
+  dr_agebir_fx: "Father's age at child's birth (years)"
+  dr_gawks: "Gestational age (weeks)"
+  gest_dm_bin: "Gestational diabetes"
+  DR_PREGHTN: "Hypertension during pregnancy"
+  MMH_CGI_ANX: "Maternal anxiety (pre- or during pregnancy)"
+  MMH_CGI_DEP: "Maternal depression (pre- or during pregnancy)"
+  DR_pgsASD_CX: "Polygenic risk score"
+  DR_INF_FV_PG_MX: "Infection with fever during pregnancy"
+  
