@@ -1,67 +1,81 @@
-# Path to the raw dataset
-data_file: "../../data/data_pce.csv"
+data_file: ../data/synthetic_seed_asd_data.csv
 
-# Predictors (factors of interest)
-# These are the variables whose causal effects we estimate
 predictors:
-  - name: sbp                 # Systolic blood pressure (continuous)
-    type: continuous
-  - name: smoker_current      # Current smoking status (yes/no)
-    type: categorical
-  - name: hdl_c               # HDL cholesterol (continuous)
-    type: continuous
-  - name: tot_chol            # Total cholesterol (continuous)
-    type: continuous
-  - name: bp_treated          # Blood pressure medication use (yes/no)
-    type: categorical
-
-# Covariates (adjustment variables)
-# Included in all models to control for confounding
-covariates:
-  - name: age
-    type: continuous
-  - name: sex
-    type: categorical
-  - name: race                # Self-reported race
-    type: categorical
-
-# Outcome variable
-# Must be binary or continuous
-outcome:
-  name: diabetes
+- name: dr_agebir_mx
+  type: continuous
+- name: dr_agebir_fx
+  type: continuous
+- name: dr_gawks
+  type: continuous
+- name: gest_dm_bin
   type: categorical
-  reference: 0
+- name: DR_PREGHTN
+  type: categorical
+- name: MMH_CGI_ANX
+  type: categorical
+- name: MMH_CGI_DEP
+  type: categorical
+- name: DR_pgsASD_CX
+  type: continuous
+- name: DR_INF_FV_PG_MX
+  type: categorical
 
-# Missingness indicators
-# For each variable listed, create a binary indicator for missing values
-missingness_indicators:
-  - smoker_current
+covariates:
+- name: dr_sex_cx
+  type: categorical
+- name: dr_prevlb_br_3c
+  type: categorical
+- name: dr_biredu_mx_5c
+  type: categorical
+- name: dr_race_mx_5c
+  type: categorical
+- name: dr_pg_incpovrat_up_4c
+  type: categorical
+- name: DR_gwaPC1_CX
+  type: continuous
+- name: DR_gwaPC2_CX
+  type: continuous
+- name: DR_gwaPC3_CX
+  type: continuous
+- name: DR_gwaPC4_CX
+  type: continuous
+- name: DR_gwaPC5_CX
+  type: continuous
+- name: DR_gwaPC6_CX
+  type: continuous
+- name: DR_gwaPC7_CX
+  type: continuous
+- name: DR_gwaPC8_CX
+  type: continuous
+- name: DR_gwaPC9_CX
+  type: continuous
+- name: DR_gwaPC10_CX
+  type: continuous
 
-# -------------------------------------------------------------------------
-# Population outcome probabilities
-#   These define Pr(Y=1) and Pr(Y=0) in the target population.
-#   They are used to construct likelihood ratio weights π(Z),
-#   and may differ from the observed sample proportions.
-# -------------------------------------------------------------------------
+outcome:
+  name: synthetic_asd_flag
+  type: categorical
+  reference: 0.0
+
+missingness_indicators: []
+
 population_priors:
-  pY1: 0.032   # Example: 3.2% cases in the target population
-  pY0: 0.968   # Complement
+  pY1: 0.3913628
+  pY0: 0.6086372
 
-# Display labels used in plots and tables
 predictor_labels:
-  sbp: "Systolic blood pressure, mmHg"
-  smoker_current: "Current smoking"
-  hdl_c: "HDL cholesterol, mg/dL"
-  tot_chol: "Total cholesterol, mg/dL"
-  bp_treated: "Blood pressure medication"
+  dr_agebir_mx: "Mother's age at child's birth (years)"
+  dr_agebir_fx: "Father's age at child's birth (years)"
+  dr_gawks: "Gestational age (weeks)"
+  gest_dm_bin: "Gestational diabetes"
+  DR_PREGHTN: "Hypertension during pregnancy"
+  MMH_CGI_ANX: "Maternal anxiety (pre- or during pregnancy)"
+  MMH_CGI_DEP: "Maternal depression (pre- or during pregnancy)"
+  DR_pgsASD_CX: "Polygenic risk score"
+  DR_INF_FV_PG_MX: "Infection with fever during pregnancy"
 
-# CAB-motivated addition after acceptance of protocol: joint contrasts from
-# the same fitted model; these comparisons were not specified in the protocol.
-# List only the predictors to vary together.
-# Uses the existing contrast settings, oriented by the earlier population PRR
-# medians to compare individually higher-risk versus lower-risk settings.
 joint_contrasts:
-  - [sbp, tot_chol]
-  - [smoker_current, bp_treated]
-  - [sbp, tot_chol, smoker_current, bp_treated]
-  - [sbp, smoker_current, hdl_c, tot_chol, bp_treated]
+- [gest_dm_bin, DR_PREGHTN]
+- [dr_agebir_mx, dr_agebir_fx]
+- [MMH_CGI_ANX, MMH_CGI_DEP]
+- [dr_gawks, gest_dm_bin, DR_PREGHTN, DR_INF_FV_PG_MX, dr_agebir_mx, MMH_CGI_ANX, MMH_CGI_DEP, dr_agebir_fx, DR_pgsASD_CX]

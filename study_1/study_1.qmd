@@ -1,6 +1,6 @@
 ---
 title: "Study 1 analysis workflow"
-subtitle: "Pilot analysis using public NHANES data"
+subtitle: "Synthetic SEED-like data demonstration"
 author: "Amy Cochran"
 format:
   html:
@@ -19,12 +19,13 @@ execute:
 # Introduction
 
 ::: {.callout-important}
-## Pilot analysis
+## Synthetic data demonstration
 
-This rendered document currently uses public NHANES data with diabetes as the
-outcome to test the analysis workflow. It does not use SEED data and does not
-report results about autism. The scientific framing below anticipates the
-future SEED analysis.
+This run uses the generated `synthetic_seed_asd_data.csv` input and its
+simulated `synthetic_asd_flag` outcome. The synthetic rows were generated from
+aggregate summaries in the SEED codebook; they are not observed participant
+records. The estimates, diagnostics, and plots demonstrate the software
+workflow and are not scientific findings about autism.
 :::
 
 We study how early-life factors influence the likelihood of autism using data from the Study to Explore Early Development (SEED). We proceed one factor at a time, which we denote by $X$. The outcome, autism status, is denoted by $Y$. The remaining early-life factors are denoted by $Z$ and include both the other predictors we care about and other variables that may confound the relationship For each choice in $X$, we compare what happens when that factor changes, while holding fixed a common set of other early-life variables. For instance, when examining maternal age, we also adjust for paternal age and related perinatal factors that are related to maternal age and autism. Using the same adjustment set throughout keeps the comparisons consistent: every effect is defined within the same causal framework.
@@ -300,7 +301,7 @@ We assess the BART fit using two simple checks.
 
 First, we ask whether the model fitting procedure has stabilized. The algorithm produces many repeated draws of the fitted values. If these draws are wandering or drifting, then the fit is unreliable. We summarize these draws and check that they look stable over time, that successive draws are not too strongly dependent, and that independent runs of the algorithm agree with each other. Taken together, these checks tell us whether the fitting procedure has settled down.
 
-Second, we ask whether the model’s predictions line up with what we actually observe. For each individual, the model produces a predicted probability of the outcome. We group individuals with similar predicted risk and compare the average predicted probability to the observed event rate within each group. If the model is well calibrated, these two should agree.
+Second, we assess **in-sample calibration** on the same observations used to fit the outcome model. For each individual, the model produces a fitted probability of the outcome. We group individuals with similar fitted risk and compare the average fitted probability to the observed event rate within each group. This is a fit diagnostic, not independent predictive validation; if the model is well calibrated in-sample, these two should agree.
 
 These checks are not exhaustive, but they answer two basic questions: has the fitting procedure stabilized, and do the resulting predictions match the data in a reasonable way.
 
@@ -322,7 +323,7 @@ Below we show a trace plot. The horizontal axis indexes successive draws from th
 diag_results$plots$trace
 ```
 
-Below we show the calibration plot. Each point summarizes a group of individuals with similar predicted risk. The horizontal axis shows what the model predicts, and the vertical axis shows what actually happens. The dashed line represents perfect agreement. Points below the line indicate overprediction, while points above the line indicate underprediction.
+Below we show the **in-sample calibration plot**. Each point summarizes a group of individuals with similar fitted risk. The horizontal axis shows the fitted probability, and the vertical axis shows the observed event rate for those same training observations. The dashed line represents perfect agreement. Points below the line indicate overprediction, while points above the line indicate underprediction. This plot does not measure out-of-sample predictive performance.
 
 ```{r}
 diag_results$plots$calib
