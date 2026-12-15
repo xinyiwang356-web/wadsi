@@ -635,10 +635,10 @@ Just as the population attributable fraction is the average of conditional attri
 The table below reports the posterior median and 95% credible intervals for each predictor's population-level Shapley value, summarizing the overall importance of each factor in shaping the likelihood of autism across the population.
 
 ::: {.callout-warning}
-In this synthetic run, all nine population-level Shapley contributions were
-returned as exactly zero despite non-null population relative risks and a
-non-zero population attributable fraction. Treat this decomposition as
-unverified; the other model summaries do not validate the Shapley results.
+The fitted BART sampler state is refreshed before the model is serialized to
+socket workers. The resulting population-level Shapley contributions are
+nonzero. These remain Monte Carlo estimates based on 200 sampled profiles, 50
+random predictor orderings per profile, and 50 donor profiles.
 :::
 
 ```{r}

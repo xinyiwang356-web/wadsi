@@ -2,7 +2,7 @@ A3 Final Primary Run - isolated execution
 Input: synthetic SEED-like data; not observed participant-level SEED
 Outcome: synthetic_asd_flag; rows: 5210
 BART: dbarts; 8 chains; 30000 burn-in; 1000 retained draws/chain
-Fresh model existed before run: False
+Fresh model existed before initial run: False
 Fresh model timestamp: 2026-12-14T21:01:15.5805819-06:00
 Fresh model SHA-256: 3d8b1f3ce2fc23618821dfc389e69a23ceef8920107928202aaa5ff8ca7fcb09
 Input CSV SHA-256: 2e1bfe35d660c134eab429c7ebb6ad38c35df787706f0ed4e4ce056cd512631d
@@ -10,5 +10,10 @@ Config SHA-256: 6acc4d4ad608edc9fba5c340b511ffd8be5ef960c8403fcfb5bdbb1840ac4c62
 Participant R-hat: 5210 observations; 100% < 1.05; max 1.007785
 Global mean-probability R-hat: 1.000276676370308; bulk ESS: 8454.461032251587; tail ESS: 8032.813470043821
 Calibration and predictive metrics are in-sample; see outputs/diagnostics/reference/
-Quarto HTML render succeeded (57 chunks); report SHA-256: ade551d2039264f29d611e16806dc7b440cbf27813ab752ba4716c51bcbcc9b5
-Known issue: all nine population Shapley contributions returned exactly zero; report flags the decomposition as unverified.
+Shapley worker-state fix: bart_fit$fit$storeState() before fitted model serialization to PSOCK workers. Source SHA-256: af29b7b151b80a016376e10589a6088258f595a39029a38e86a5f724babea100
+Shapley rerender: Quarto 1.11.9, --no-cache; 57 chunks completed; existing fitted model reused (same timestamp and hash).
+Shapley settings: 200 sampled profiles; 50 predictor permutations/profile; 50 donor profiles; 6 workers; population summary used 72 cases.
+Population Shapley posterior medians by predictor order: -0.005, 0.008, 0.075, 0.005, 0.005, -0.011, 0.022, 0.016, 0.005 (all nine nonzero).
+Updated vertical Shapley plot SHA-256: 288d37a0a8a699d09720d1f145349d3997d2e38274b485828156c997e16b077e
+Quarto emitted 13 warnings during refreshed render; warning messages were not captured.
+Final report SHA-256: e24e67def9aa7f4ac67826e08dee491c84bfba0acb9fa16c533c956a5a8bc304

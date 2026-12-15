@@ -1417,7 +1417,7 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In this synthetic run, all nine population-level Shapley contributions were returned as exactly zero despite non-null population relative risks and a non-zero population attributable fraction. Treat this decomposition as unverified; the other model summaries do not validate the Shapley results.</p>
+<p>The fitted BART sampler state is refreshed before the model is serialized to socket workers. The resulting population-level Shapley contributions are nonzero. These remain Monte Carlo estimates based on 200 sampled profiles, 50 random predictor orderings per profile, and 50 donor profiles.</p>
 </div>
 </div>
 <div class="cell">
@@ -1455,65 +1455,65 @@ Warning
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">dr_agebir_mx</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">-0.005</td>
+<td style="text-align: center;">-0.022</td>
+<td style="text-align: center;">0.008</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dr_agebir_fx</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">-0.006</td>
+<td style="text-align: center;">0.026</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">dr_gawks</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.075</td>
+<td style="text-align: center;">0.044</td>
+<td style="text-align: center;">0.132</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">gest_dm_bin</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">0.001</td>
+<td style="text-align: center;">0.012</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">DR_PREGHTN</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">-0.001</td>
+<td style="text-align: center;">0.013</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">MMH_CGI_ANX</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">-0.011</td>
+<td style="text-align: center;">-0.021</td>
+<td style="text-align: center;">-0.005</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">MMH_CGI_DEP</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.022</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">0.042</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DR_pgsASD_CX</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.016</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.035</td>
 <td style="text-align: center;">72</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">DR_INF_FV_PG_MX</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">-0.005</td>
+<td style="text-align: center;">0.015</td>
 <td style="text-align: center;">72</td>
 </tr>
 </tbody>

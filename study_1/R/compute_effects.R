@@ -665,6 +665,9 @@ compute_shapley_af <- function(bart_fit,
   n_workers <- min(n_cores, length(idx))
 
   if (n_workers > 1L) {
+    # Refresh the cached sampler state before serializing the fitted trees.
+    bart_fit$fit$storeState()
+
     # Resolve arguments before serialization: their promises can refer to
     # objects in the calling session that do not exist on socket workers.
     worker_env <- list2env(list(
