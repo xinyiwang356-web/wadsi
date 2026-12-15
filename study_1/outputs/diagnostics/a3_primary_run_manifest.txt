@@ -1,0 +1,14 @@
+A3 Final Primary Run - isolated execution
+Input: synthetic SEED-like data; not observed participant-level SEED
+Outcome: synthetic_asd_flag; rows: 5210
+BART: dbarts; 8 chains; 30000 burn-in; 1000 retained draws/chain
+Fresh model existed before run: False
+Fresh model timestamp: 2026-12-14T21:01:15.5805819-06:00
+Fresh model SHA-256: 3d8b1f3ce2fc23618821dfc389e69a23ceef8920107928202aaa5ff8ca7fcb09
+Input CSV SHA-256: 2e1bfe35d660c134eab429c7ebb6ad38c35df787706f0ed4e4ce056cd512631d
+Config SHA-256: 6acc4d4ad608edc9fba5c340b511ffd8be5ef960c8403fcfb5bdbb1840ac4c62
+Participant R-hat: 5210 observations; 100% < 1.05; max 1.007785
+Global mean-probability R-hat: 1.000276676370308; bulk ESS: 8454.461032251587; tail ESS: 8032.813470043821
+Calibration and predictive metrics are in-sample; see outputs/diagnostics/reference/
+Quarto HTML render succeeded (57 chunks); report SHA-256: ade551d2039264f29d611e16806dc7b440cbf27813ab752ba4716c51bcbcc9b5
+Known issue: all nine population Shapley contributions returned exactly zero; report flags the decomposition as unverified.
